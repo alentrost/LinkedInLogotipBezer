@@ -45,38 +45,60 @@ const DEFAULTS = {
   ]
 };
 
-function toPath(commands) {
-  let d = '';
+function toBezer(ctx, commands) {
+  ctx.beginPath();
   for (let cmd of commands) {
-    if (cmd.t === 'M') d += `M ${cmd.p[0]} ${cmd.p[1]} `;
-    else if (cmd.t === 'L') d += `L ${cmd.p[0]} ${cmd.p[1]} `;
-    else if (cmd.t === 'C') d += `C ${cmd.c1[0]} ${cmd.c1[1]}, ${cmd.c2[0]} ${cmd.c2[1]}, ${cmd.p[0]} ${cmd.p[1]} `;
-    else if (cmd.t === 'Z') d += 'Z ';
+    if (cmd.t === 'M') {
+      ctx.moveTo(cmd.p[0], cmd.p[1]);
+    } else if (cmd.t === 'L') {
+      ctx.lineTo(cmd.p[0], cmd.p[1]);
+    } else if (cmd.t === 'C') {
+      ctx.bezierCurveTo(cmd.c1[0], cmd.c1[1], cmd.c2[0], cmd.c2[1], cmd.p[0], cmd.p[1]);
+    } else if (cmd.t === 'Z') {
+      ctx.closePath();
+    }
   }
-  return d;
 }
 
-function narisiLogotip(svgId, width, height) {
-  const svg = document.getElementById(svgId);
-  if (!svg) return;
+// Funkcija za izris logotipa na Canvas
+function narisiLogotip(canvasId, size) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
 
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('width', width);
-  svg.setAttribute('height', height);
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
 
-  svg.innerHTML = `
-    <path d="${toPath(DEFAULTS.badge)}" fill="#0a66c2" />
-    <path d="${toPath(DEFAULTS.iDot)}" fill="#ffffff" />
-    <path d="${toPath(DEFAULTS.iStem)}" fill="#ffffff" />
-    <path d="${toPath(DEFAULTS.nLetter)}" fill="#ffffff" />
-  `;
+  // Skaliranje iz osnovnega prostora 24x24 na želeno velikost platna
+  const scale = size / 24;
+  ctx.scale(scale, scale);
+
+  // 1. Modri zaobljeni kvadrat (badge)
+  toBezer(ctx, DEFAULTS.badge);
+  ctx.fillStyle = '#0a66c2';
+  ctx.fill();
+
+  // 2. Pika i (iDot)
+  toBezer(ctx, DEFAULTS.iDot);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+
+  // 3. Steblo i (iStem)
+  toBezer(ctx, DEFAULTS.iStem);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+
+  // 4. Črka n (nLetter)
+  toBezer(ctx, DEFAULTS.nLetter);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
 }
 
-// Ob nalaganju strani izrišemo logotipe iz Bézierovih točk
+// Ob nalaganju strani izrišemo logotipe z metodo toBezer
 document.addEventListener('DOMContentLoaded', () => {
   // Mali logotip v navigaciji (28px)
-  narisiLogotip('nav-logo', 28, 28);
+  narisiLogotip('nav-logo', 28);
 
-  // Velik logotip v hero razdelku (namesto slike, 320px)
-  narisiLogotip('hero-logo', 320, 320);
+  // Velik logotip v hero razdelku (320px)
+  narisiLogotip('hero-logo', 320);
 });
