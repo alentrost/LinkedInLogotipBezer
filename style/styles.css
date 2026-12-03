@@ -15,7 +15,6 @@ code {
   color: #444444;
 }
 
-/* Navigacija */
 .site-header {
   background: #ffffff;
   position: sticky;
@@ -102,7 +101,6 @@ nav {
   box-shadow: inset 0 0 0 1px #0a66c2;
 }
 
-/* Hero */
 .hero {
   max-width: 1128px;
   margin: 0 auto;
@@ -198,7 +196,6 @@ nav {
   border-radius: 20px;
 }
 
-/* Sekcije v LinkedIn slogu */
 .band {
   padding: 56px 24px;
 }
@@ -272,7 +269,6 @@ nav {
   background: rgba(0, 0, 0, 0.05);
 }
 
-/* CTA pasica */
 .cta-banner {
   background: #f1ece5;
   padding: 48px 24px;
@@ -295,7 +291,6 @@ nav {
   margin: 0;
 }
 
-/* Logotip Studio (kompaktno in čisto) */
 .studio-container {
   max-width: 1128px;
   margin: 0 auto;
@@ -409,6 +404,10 @@ nav {
   object-fit: contain;
 }
 
+#showcase-canvas {
+  margin: -6px auto;
+}
+
 .preview-box figcaption {
   margin-top: 12px;
   font-size: 13px;
@@ -446,7 +445,6 @@ nav {
   width: 90px;
 }
 
-/* Noga strani */
 .site-footer {
   background: #ffffff;
   border-top: 1px solid rgba(0, 0, 0, 0.08);

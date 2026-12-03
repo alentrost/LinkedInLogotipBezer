@@ -52,15 +52,15 @@ Ob kliku na zgornji levi logotip se prikaže obvestilo s podatki o avtorju.
 
 ```text
 LinkedInLogotipBezer/
-├── index.html                    # Glavna HTML5 stran
-├── README.md                     # Opis projekta in posnetki zaslona
+├── index.html
+├── README.md
 ├── style/
-│   └── styles.css                # Oblikovanje strani
+│   └── styles.css
 ├── js/
-│   └── bezerCurve.js             # Izris z bezierCurveTo(), kontrole in SweetAlert2
+│   └── script.js
 └── img/
-    ├── linkedin-original.png     # Priložena originalna slika znaka LinkedIn
-    └── screenshots/              # Posnetki zaslona za dokumentacijo
+    ├── linkedin-original.png
+    └── screenshots/
         ├── hero.png
         ├── brand-mark.png
         ├── control-points.png

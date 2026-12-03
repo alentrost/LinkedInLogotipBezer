@@ -1,4 +1,3 @@
-// Točke logotipa LinkedIn v prostoru 24x24 (M = moveTo, L = lineTo, C = bezierCurveTo, Z = closePath)
 const DEFAULTS = {
   badge: [
     { t: 'M', p: [22.225, 0] },
@@ -99,12 +98,10 @@ function narisiTocko(ctx, x, y, barva, radij) {
   ctx.fill();
 }
 
-// Funkcija za izris logotipa na Canvas
 function narisiLogotip(canvasId, size, opcije = {}) {
   const canvas = document.getElementById(canvasId);
   if (!canvas) return;
 
-  // Upoštevamo gostoto zaslona (HiDPI / zoom), da so robovi na Canvasu povsem ostri
   const dpr = Math.max(window.devicePixelRatio || 1, 2);
   canvas.width = size * dpr;
   canvas.height = size * dpr;
@@ -122,8 +119,7 @@ function narisiLogotip(canvasId, size, opcije = {}) {
   ctx.clearRect(0, 0, size, size);
   ctx.save();
 
-  // Če prikazujemo kontrolne točke, dodamo majhen rob, da se točke na robu ne odrežejo
-  const rob = prikaziTocke ? 6 : 0;
+  const rob = opcije.rob ?? 0;
   const merilo = (size - rob * 2) / 24;
   ctx.translate(rob, rob);
   ctx.scale(merilo, merilo);
@@ -150,7 +146,6 @@ function narisiLogotip(canvasId, size, opcije = {}) {
   ctx.restore();
 }
 
-// Ob nalaganju strani izrišemo logotipe in povežemo kontrole
 document.addEventListener('DOMContentLoaded', () => {
   const colorPicker = document.getElementById('color-picker');
   const showPoints = document.getElementById('show-points');
@@ -184,8 +179,9 @@ document.addEventListener('DOMContentLoaded', () => {
     narisiLogotip('nav-logo', 28, { barva: trenutnaBarva });
     narisiLogotip('footer-logo', 16, { barva: trenutnaBarva });
     narisiLogotip('hero-logo', 320, { barva: trenutnaBarva });
-    narisiLogotip('showcase-canvas', 180, {
+    narisiLogotip('showcase-canvas', 192, {
       barva: trenutnaBarva,
+      rob: 6,
       prikaziTocke: showPoints.checked
     });
     narisiLogotip('compare-canvas', 180, { samoObroba: true });
@@ -217,8 +213,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let korak = 1;
     animacijaTimer = setInterval(() => {
-      narisiLogotip('showcase-canvas', 180, {
+      narisiLogotip('showcase-canvas', 192, {
         barva: trenutnaBarva,
+        rob: 6,
         steviloDelov: korak,
         prikaziTocke: showPoints.checked
       });
