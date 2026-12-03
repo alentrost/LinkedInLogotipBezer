@@ -36,7 +36,7 @@ Razdelek *LinkedIn Brand Mark* prikazuje štiri vzporedne poglede: Canvas (`bezi
 
 ### 3. Kontrolne točke in spreminjanje barve
 
-Vključen prikaz sidrnih in kontrolnih točk na platnu skupaj z izbrano zeleno barvo znaka `in` na vseh elementih (vključno z glavo in nogo strani).
+Vključen prikaz sidrnih in kontrolnih točk na platnu skupaj z izbrano zeleno barvo znaka `in` na vseh Canvas elementih (vključno z glavo in nogo strani), medtem ko `<svg>` ostane v originalni modri barvi.
 
 ![Kontrolne točke in sprememba barve](img/screenshots/control-points.png)
 
