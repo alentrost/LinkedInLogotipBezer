@@ -158,7 +158,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const opacitySlider = document.getElementById('opacity-slider');
   const opacityValue = document.getElementById('opacity-value');
   const compareImg = document.getElementById('compare-img');
-  const svgBadge = document.getElementById('svg-badge');
   const navBrand = document.querySelector('.brand');
 
   if (navBrand) {
@@ -190,7 +189,6 @@ document.addEventListener('DOMContentLoaded', () => {
       prikaziTocke: showPoints.checked
     });
     narisiLogotip('compare-canvas', 180, { samoObroba: true });
-    svgBadge.setAttribute('fill', trenutnaBarva);
   }
 
   colorPicker.addEventListener('input', (e) => {

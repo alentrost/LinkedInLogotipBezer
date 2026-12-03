@@ -14,7 +14,7 @@ Spletna stran v jeziku HTML5, ki posnema začetno stran LinkedIn in prikazuje iz
 - **HiDPI ostrina platna**: Funkcija `narisiLogotip()` samodejno skalira ločljivost glede na `window.devicePixelRatio` (najmanj `2x`), zato so robovi na Canvasu ostri tudi na zaslonih z visoko gostoto pik.
 - **Vektorski izris (`<svg>`)**: Enak nabor koordinat je zapisan z značko `<svg viewBox="0 0 24 24">` in elementi `<path>`.
 - **Originalna slika in prekrivanje**: Priložena slika `img/linkedin-original.png` omogoča neposredno primerjavo in prekrivanje z rdečo Bezierjevo obrobo ter drsnikom za prosojnost.
-- **Spreminjanje barve**: Izbirnik barv in hitre barvne prednastavitve sproti posodobijo znak `in` v glavi (`#nav-logo`), nogi (`#footer-logo`), glavnem razdelku (`#hero-logo`), kartici Canvas (`#showcase-canvas`) in na `<svg>` znaku.
+- **Spreminjanje barve**: Izbirnik barv in hitre barvne prednastavitve sproti posodobijo Canvas znak `in` v glavi (`#nav-logo`), nogi (`#footer-logo`), glavnem razdelku (`#hero-logo`) in na kartici Canvas (`#showcase-canvas`), medtem ko `<svg>` ostane v originalni modri barvi.
 - **Kontrolne točke in animacija**: Možnost prikaza sidrnih ter kontrolnih točk (podobno kot v orodju Poti v programu GIMP) ter postopne animacije izrisa posameznih delov logotipa.
 - **Podatki o avtorju (SweetAlert2)**: Klik na zgornji levi logotip v navigaciji odpre pojavno okno s podatki o avtorju in razredu.
 
