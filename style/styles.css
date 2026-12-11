@@ -70,35 +70,39 @@ nav {
 }
 
 .btn-join-ghost {
-  padding: 10px 20px;
-  border: none;
+  display: inline-block;
+  padding: 10px 24px;
+  border: 1px solid #0a66c2;
   border-radius: 24px;
   background: transparent;
-  color: rgba(0, 0, 0, 0.75);
+  color: #0a66c2;
   font-size: 16px;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
 }
 
 .btn-join-ghost:hover {
-  background: rgba(0, 0, 0, 0.05);
-  color: rgba(0, 0, 0, 0.9);
+  background: rgba(112, 181, 249, 0.15);
+  box-shadow: inset 0 0 0 1px #0a66c2;
 }
 
 .btn-signin {
+  display: inline-block;
   padding: 10px 24px;
   border-radius: 24px;
   border: 1px solid #0a66c2;
-  background: #ffffff;
-  color: #0a66c2;
+  background: #0a66c2;
+  color: #ffffff;
   font-size: 16px;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
 }
 
 .btn-signin:hover {
-  background: rgba(112, 181, 249, 0.15);
-  box-shadow: inset 0 0 0 1px #0a66c2;
+  background: #004182;
+  border-color: #004182;
 }
 
 .hero {
@@ -136,6 +140,7 @@ nav {
   border-radius: 24px;
   font-size: 15px;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -181,13 +186,15 @@ nav {
   margin: 20px 0 0;
 }
 
-.hero a {
+.legal a,
+.join-prompt a {
   color: #0a66c2;
   text-decoration: none;
   font-weight: 600;
 }
 
-.hero a:hover {
+.legal a:hover,
+.join-prompt a:hover {
   text-decoration: underline;
 }
 
@@ -254,7 +261,9 @@ nav {
   max-width: 640px;
 }
 
-.pill-list button {
+.pill-list button,
+.pill-list a {
+  display: inline-block;
   padding: 12px 22px;
   border-radius: 24px;
   border: 1px solid rgba(0, 0, 0, 0.75);
@@ -262,10 +271,12 @@ nav {
   color: rgba(0, 0, 0, 0.8);
   font-size: 15px;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.pill-list button:hover {
+.pill-list button:hover,
+.pill-list a:hover {
   background: rgba(0, 0, 0, 0.05);
 }
 
