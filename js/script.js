@@ -155,25 +155,47 @@ document.addEventListener('DOMContentLoaded', () => {
   const compareImg = document.getElementById('compare-img');
   const navBrand = document.querySelector('.brand');
 
+  let trenutnaBarva = colorPicker.value;
+  let animacijaTimer = null;
+
   if (navBrand) {
     navBrand.addEventListener('click', (e) => {
       e.preventDefault();
       if (typeof Swal !== 'undefined') {
         Swal.fire({
-          title: 'Podatki o avtorju',
-          html: 'Avtor: <strong>Alen Trošt</strong><br>Razred: <strong>4.RB</strong>',
-          icon: 'info',
+          html: `
+            <div class="li-modal-banner"></div>
+            <div class="li-modal-body">
+              <div class="li-modal-avatar">
+                <canvas id="swal-logo"></canvas>
+              </div>
+              <h3 class="li-modal-name">Alen Trošt</h3>
+              <p class="li-modal-role">Podatki o avtorju</p>
+              <div class="li-modal-meta">
+                <div><span>Avtor</span><strong>Alen Trošt</strong></div>
+                <div><span>Razred</span><strong>4.RB</strong></div>
+              </div>
+            </div>
+          `,
+          showCloseButton: true,
           confirmButtonText: 'V redu',
-          confirmButtonColor: '#0a66c2'
+          buttonsStyling: false,
+          customClass: {
+            popup: 'li-swal-popup',
+            htmlContainer: 'li-swal-html',
+            actions: 'li-swal-actions',
+            confirmButton: 'li-swal-btn',
+            closeButton: 'li-swal-close'
+          },
+          didOpen: () => {
+            narisiLogotip('swal-logo', 44, { barva: trenutnaBarva });
+          }
         });
       } else {
         alert('Avtor: Alen Trošt\nRazred: 4.RB');
       }
     });
   }
-
-  let trenutnaBarva = colorPicker.value;
-  let animacijaTimer = null;
 
   function osveziVse() {
     narisiLogotip('nav-logo', 28, { barva: trenutnaBarva });

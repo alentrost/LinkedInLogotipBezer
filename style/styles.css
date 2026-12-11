@@ -492,6 +492,111 @@ nav {
   text-decoration: underline;
 }
 
+.li-swal-popup {
+  width: 380px !important;
+  padding: 0 0 20px !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+}
+
+.li-swal-html {
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left;
+}
+
+.li-swal-close {
+  position: absolute !important;
+  top: 8px !important;
+  right: 10px !important;
+  z-index: 2;
+  color: #ffffff !important;
+  font-size: 24px !important;
+}
+
+.li-swal-close:hover {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.li-modal-banner {
+  height: 76px;
+  background: #0a66c2;
+}
+
+.li-modal-body {
+  padding: 0 24px 8px;
+}
+
+.li-modal-avatar {
+  width: 64px;
+  height: 64px;
+  margin-top: -32px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.li-modal-name {
+  margin: 0 0 2px;
+  font-size: 20px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.li-modal-role {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.li-modal-meta {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.li-modal-meta div {
+  display: flex;
+  justify-content: space-between;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.li-modal-meta strong {
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.li-swal-actions {
+  width: 100%;
+  padding: 16px 24px 0 !important;
+  margin: 0 !important;
+}
+
+.li-swal-btn {
+  width: 100%;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 24px;
+  background: #0a66c2;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.li-swal-btn:hover {
+  background: #004182;
+}
+
 @media (max-width: 820px) {
   .hero,
   .band-inner {
